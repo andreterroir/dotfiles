@@ -161,7 +161,7 @@ where its Flathub package is x86_64-only.
 
 ### RTL8761BU Bluetooth firmware candidate
 
-On Fedora desktops, every apply checks for USB `2357:0604` (TP-Link UB500 V3)
+On non-VM Fedora desktops, every apply checks for USB `2357:0604` (TP-Link UB500 V3)
 and, if present, installs a candidate RTL8761BU firmware override. Checking on
 every apply lets a later-connected adapter be detected; it does not watch for
 hotplug. The script downloads the official [TP-Link Windows driver archive](https://static.tp-link.com/upload/driver/2025/202503/20250314/UB500_V3_Win10_Win11.zip),
