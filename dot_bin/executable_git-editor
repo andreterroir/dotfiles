@@ -23,9 +23,9 @@ cur_part=$(message_part "$file")
 
 # restore only a retry: HEAD has not moved and git wrote the same template
 if [ -f "$keep" ] && [ -f "$tmpl" ] \
-   && [ "$(sed -n 1p -- "$keep")" = "$head" ] \
+   && [ "$(sed -n -e 1p -- "$keep")" = "$head" ] \
    && [ "$cur_part" = "$(cat -- "$tmpl")" ]; then
-    { tail -n +2 -- "$keep"; sed -n '/^#/,$p' -- "$file"; } > "$file.new"
+    { tail -n +2 -- "$keep"; sed -n -e '/^#/,$p' -- "$file"; } > "$file.new"
     mv -- "$file.new" "$file"
 fi
 
