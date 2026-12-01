@@ -424,7 +424,7 @@ augroup init
   autocmd FileType html,kotlin,swift,yaml setlocal expandtab softtabstop=2 shiftwidth=2
   autocmd FileType lua setlocal expandtab softtabstop=3 shiftwidth=3
   autocmd FileType gitcommit setlocal spell textwidth=72
-  autocmd FileType go setlocal noexpandtab tabstop=8 shiftwidth=8
+  autocmd FileType go setlocal noexpandtab tabstop=4 shiftwidth=4
   autocmd FileType markdown call s:Markdown()
 augroup END
 
