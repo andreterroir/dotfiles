@@ -114,10 +114,11 @@ cannot reach GitHub, or cannot find `gh`, fails, and the next apply retries it.
 
 ## One-shot set-up scripts
 
-The identity script above and `run_once_after_allowed-signers.sh.tmpl` (see
-[Commit signing](signing.md#verification)) are the repository's only `run_once_`
-scripts, and each runs once per version of its rendered content. Clearing their
-state re-runs both:
+The identity script above, `run_once_after_allowed-signers.sh.tmpl` (see
+[Commit signing](signing.md#verification)), and `run_once_after_gh-git-protocol.sh`
+are the repository's `run_once_` scripts. They run once per version of their
+rendered content; the GitHub CLI script sets github.com's Git protocol to
+HTTPS. Clearing their state re-runs all three:
 
     chezmoi state delete-bucket --bucket=scriptState
     chezmoi apply
