@@ -1,0 +1,7 @@
+{{ if and .desktop .vm -}}
+#!/usr/bin/env bash
+# vi: set ft=bash
+set -euo pipefail
+
+gsettings set org.gnome.desktop.interface enable-animations false
+{{ end -}}

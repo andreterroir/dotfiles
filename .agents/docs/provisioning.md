@@ -13,7 +13,7 @@ apply with "run chezmoi init before apply or update", and no key has a switch.
 
 | Key | Chosen by | Selects |
 | --- | --- | --- |
-| `vm` | the `managedVMs` list in `.chezmoidata.toml` | passwordless sudo, Ghostty's software-GL shims, the `spice-vdagent` restart override, the `vm-display-scale` watcher, and keeping KeePassXC, Syncthing, and the Flathub apps off the machine |
+| `vm` | the `managedVMs` list in `.chezmoidata.toml` | passwordless sudo, Ghostty's software-GL shims, the `spice-vdagent` restart override, the `vm-display-scale` watcher, GNOME animations off, and keeping KeePassXC, Syncthing, and the Flathub apps off the machine |
 | `work` | the `workMachines` list in `.chezmoidata.toml` | the keys a machine registers with the personal GitHub account, and whether it installs Amp and deploys the Amp runner |
 | `desktop` | a managed Fedora host with `gnome-shell` on `PATH` | the desktop set-up |
 | `devserver` | a managed Fedora host without `gnome-shell` on `PATH` | the dev-server set-up |
@@ -36,7 +36,7 @@ refused, and what an earlier apply left there stays.
 | Set-up | Selected by | Installs | Configures | Identity and services |
 | --- | --- | --- | --- | --- |
 | desktop | a managed Fedora host with `gnome-shell` on `PATH` | the Fedora base CLI set, then Ghostty, GNOME extension support, KeePassXC, Syncthing, `wl-clipboard`, OpenCode Desktop, ChatGPT Desktop (Codex); Flathub Signal, Table Habit, Telegram and Zotero, plus Spotify on x86_64 | shell, Vim, tmux, Git with the LFS filter, agent instructions, Ghostty and its themes, topgrade, mise with claude-code, zig, exercism and rust, GNOME Shell extensions, the Firefox homepage policy, unattended dnf updates, GNOME Software update downloads off, Syncthing autostart | passphrase-protected machine key registered on GitHub for signing; existing sudo policy; Amp runner |
-| desktop, VM | `desktop` with `vm = true` | the desktop set minus KeePassXC, Syncthing, and the Flathub apps (and Amp on a `work` machine) | the desktop configuration, minus the Syncthing autostart entry | passphrase-less machine key registered on GitHub for signing, passwordless sudo; `vm-display-scale` service; Amp runner, except on a `work` machine |
+| desktop, VM | `desktop` with `vm = true` | the desktop set minus KeePassXC, Syncthing, and the Flathub apps (and Amp on a `work` machine) | the desktop configuration with GNOME animations off, minus the Syncthing autostart entry | passphrase-less machine key registered on GitHub for signing, passwordless sudo; `vm-display-scale` service; Amp runner, except on a `work` machine |
 | devserver | a managed Fedora host without `gnome-shell` on `PATH` | the Fedora base CLI set, the Amp CLI | shell, Vim, tmux, Git, agent instructions, the managed SSH configuration, topgrade, mise with claude-code, zig and exercism, unattended dnf updates | passphrase-less machine key registered for signing only, no sudo grant, no password manager; Amp runner |
 | portable | a non-Fedora host, a container, an Amp orb, or a hostname outside `managedHosts` | nothing | `~/.vimrc` with its plug snapshot, `~/.bin/git-cleanup`, the agent instructions | none: no keys, no allowlist, no runner, no sudo, no packages |
 
@@ -244,6 +244,9 @@ VMs therefore get `~/.bin/vm-display-scale` and `vm-display-scale.service`,
 which listens for `org.gnome.Mutter.DisplayConfig` `MonitorsChanged` signals
 and sets `Virtual-1` via `gdctl` to 200% for modes taller than 1440px (e.g.
 MacBook Retina or 4K) and 100% otherwise (e.g. 1440p and below).
+
+Fedora desktop VMs disable GNOME animations through the user setting
+`org.gnome.desktop.interface enable-animations`.
 
 ## GNOME Shell extensions
 
