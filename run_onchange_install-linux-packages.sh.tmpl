@@ -20,19 +20,23 @@ sudo dnf install -y \
 	fd-find \
 	fzf \
 	gh \
+	git \
 	git-lfs \
 	gnupg2 \
 	golang \
 	jq \
+	make \
 	mise \
 	opencode-cli \
 	remove-retired-packages \
 	ripgrep \
-	tree \
 	tmux \
 	topgrade \
+	tree \
+	unzip \
 	vim-enhanced \
-	wget2-wget
+	wget2-wget \
+	xz
 
 {{ if .desktop -}}
 {{ if not .work -}}
@@ -53,13 +57,10 @@ sudo dnf install -y \
 	gnome-shell-extension-windowsNavigator \
 	gnome-tweaks \
 {{ if not .vm }}	keepassxc \
-{{ end }}	make \
-	meld \
+{{ end }}	meld \
 	powertop \
 {{ if not .vm }}	syncthing \
-{{ end }}	unzip \
-	wl-clipboard \
-	xz \
+{{ end }}	wl-clipboard \
 	yt-dlp \
 	hugo \
 	jetbrains-mono-fonts

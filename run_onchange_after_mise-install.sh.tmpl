@@ -4,6 +4,8 @@
 {{ if lookPath "mise" -}}
 set -euo pipefail
 
+export RUSTUP_HOME="$HOME/.cache/rustup"
+
 # {{ include "private_dot_config/mise/config.toml.tmpl" | sha256sum }}
 mise install --yes
 {{ else -}}
