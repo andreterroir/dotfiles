@@ -9,10 +9,6 @@ managedHosts = [
     "slate-vm-work",
     "slate-vm-personal",
 ]
-managedVMs = [
-    "slate-vm-work",
-    "slate-vm-personal",
-]
 workMachines = [
     "slate-vm-work",
 ]

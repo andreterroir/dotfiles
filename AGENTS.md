@@ -35,8 +35,8 @@ there.
 - `dot_*`            → `~/.<name>` (e.g. `dot_gitconfig.tmpl` → `~/.gitconfig`)
 - `private_*`        → target with restricted (`0700`) permissions
 - `*.tmpl`           → chezmoi templates; use `{{ }}` and gate on the
-                       profile data (`desktop` | `devserver` | `transient`,
-                       exclusive, plus `vm` and `work`)
+                       profile data (`desktop` | `headless` | `transient`,
+                       exclusive, plus `work`)
 - `run_onchange_*`   → scripts re-run when their checksum changes; the script
                        name sorts the run order, which is why the identity
                        script's `10-` prefix puts it before the allowlist
@@ -109,19 +109,18 @@ receives shipped changes that way: update its checkout and re-run
 
 ## Machines
 
-The machines chezmoi manages. The Role column records the profile plus the VM
-class; `vm` comes from the `managedVMs` list, and `work` from the
-`workMachines` list, which decides the keys a machine registers with the
-personal GitHub account and whether it installs Amp and deploys the Amp runner. What a profile
-provides is described in the
+The machines chezmoi manages. The Role column records the profile; `work` comes
+from the `workMachines` list, which decides the keys a machine registers with
+the personal GitHub account and whether it installs Amp and deploys the Amp
+runner. What a profile provides is described in the
 [Provisioning model](.agents/docs/provisioning.md#profile-data).
 
 | Hostname | OS | Role | Notes |
 | --- | --- | --- | --- |
 | x1 | Fedora Linux | desktop | the workstation laptop; GitHub holds its machine key for authentication by convention, outside the set-up |
 | black | Fedora Linux | desktop | the desktop workstation |
-| slate-vm-work | Fedora Linux | desktop, vm | the managed work VM; `work`, so it registers no keys with the personal GitHub account |
-| slate-vm-personal | Fedora Linux | desktop, vm | the personal desktop VM |
+| slate-vm-work | Fedora Linux | headless | the managed work VM; `work`, so it registers no keys with the personal GitHub account |
+| slate-vm-personal | Fedora Linux | headless | the personal VM |
 
 Hostnames are compared lowercase, with a `.local` suffix stripped. Fedora
 desktops upgrade in place between releases; see
@@ -139,8 +138,8 @@ desktops upgrade in place between releases; see
   tool: gate it in `.chezmoiignore.tmpl` (or the template) on the same role
   data. A gated target is left unmanaged where an earlier apply wrote it, not
   removed.
-- Gate tooling on profile data, not hostnames; `vm` and `work` are independent
-  of the profile. See [Provisioning model](.agents/docs/provisioning.md) for
+- Gate tooling on profile data, not hostnames; `work` is independent of the
+  profile. See [Provisioning model](.agents/docs/provisioning.md) for
   detection, authentication, and sudo policy; see
   [Commit signing](.agents/docs/signing.md) for signing and agents.
 - GitHub access is `gh` over HTTPS on every machine, and an apply registers a

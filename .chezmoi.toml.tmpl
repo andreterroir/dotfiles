@@ -1,4 +1,3 @@
-{{- $vm := false -}}
 {{- $work := false -}}
 {{- $container := false -}}
 {{- $fedora := false -}}
@@ -14,9 +13,6 @@
     {{- if hasKey $data "managedHosts" -}}
         {{- $known = has $host $data.managedHosts -}}
     {{- end -}}
-    {{- if hasKey $data "managedVMs" -}}
-        {{- $vm = has $host $data.managedVMs -}}
-    {{- end -}}
     {{- if hasKey $data "workMachines" -}}
         {{- $work = has $host $data.workMachines -}}
     {{- end -}}
@@ -27,7 +23,7 @@
     {{- if $desktop -}}
         {{- $profile = "desktop" -}}
     {{- else -}}
-        {{- $profile = "devserver" -}}
+        {{- $profile = "headless" -}}
     {{- end -}}
 {{- end -}}
 sourceDir = "{{ .chezmoi.sourceDir }}"
@@ -38,8 +34,7 @@ sourceDir = "{{ .chezmoi.sourceDir }}"
     command = "vim"
     args = ["-d", "{{ "{{ .Destination }}" }}", "{{ "{{ .Source }}" }}", "{{ "{{ .Target }}" }}"]
 [data]
-    vm = {{ $vm }}
     work = {{ $work }}
     desktop = {{ eq $profile "desktop" }}
-    devserver = {{ eq $profile "devserver" }}
+    headless = {{ eq $profile "headless" }}
     transient = {{ eq $profile "transient" }}

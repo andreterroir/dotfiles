@@ -7,9 +7,9 @@ Prerequisites
 - curl
 - git
 
-This repository provisions Fedora desktops, their VMs, and headless Fedora dev
-servers. Containers, Amp orbs, unlisted hosts, and non-Fedora hosts get a
-portable set-up with no packages and no identity. See the
+This repository provisions Fedora desktops and headless Fedora machines.
+Containers, Amp orbs, unlisted hosts, and non-Fedora hosts get a portable
+set-up with no packages and no identity. See the
 [Provisioning model](.agents/docs/provisioning.md) for the exact scope.
 
 Install
@@ -17,7 +17,7 @@ Install
 
     sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --purge-binary --source=~/code/dotfiles andreterroir
 
-This is for managed machines; add a new physical machine to `managedHosts`
+This is for managed machines; add a new machine to `managedHosts`
 (`.chezmoidata.toml`) before its full install. Elsewhere, `./install.sh` from a
 clone of this repository applies the portable set-up: a container, an orb, or
 an unlisted host gets Vim and agent instructions, with no packages, and keeps

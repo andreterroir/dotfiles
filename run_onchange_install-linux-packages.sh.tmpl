@@ -56,14 +56,14 @@ sudo dnf install -y \
 	gnome-shell-extension-launch-new-instance \
 	gnome-shell-extension-windowsNavigator \
 	gnome-tweaks \
-{{ if not .vm }}	keepassxc \
-{{ end }}	meld \
-	powertop \
-{{ if not .vm }}	syncthing \
-{{ end }}	wl-clipboard \
-	yt-dlp \
 	hugo \
-	jetbrains-mono-fonts
+	jetbrains-mono-fonts \
+	keepassxc \
+	meld \
+	powertop \
+	syncthing \
+	wl-clipboard \
+	yt-dlp
 
 # shellcheck disable=SC2194 # chezmoi renders .chezmoi.arch before linting
 case "{{ .chezmoi.arch }}" in
@@ -95,8 +95,7 @@ if ! rpm -q chatgpt >/dev/null; then
 	sudo dnf install -y "$chatgpt_rpm"
 fi
 
-{{ if not .vm -}}
-# Personal apps stay off a VM; Spotify's Flathub build is x86_64-only
+# Spotify's Flathub build is x86_64-only
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install --system --assumeyes flathub \
 {{ if eq .chezmoi.arch "amd64" }}	com.spotify.Client \
@@ -104,7 +103,6 @@ flatpak install --system --assumeyes flathub \
 	org.signal.Signal \
 	org.telegram.desktop \
 	org.zotero.Zotero
-{{ end -}}
 
 {{ end -}}
 {{ if not .work -}}

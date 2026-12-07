@@ -13,20 +13,17 @@ apply with "run chezmoi init before apply or update", and no key has a switch.
 
 | Key | Chosen by | Selects |
 | --- | --- | --- |
-| `vm` | the `managedVMs` list in `.chezmoidata.toml` | passwordless sudo, Ghostty's software-GL shims, the `spice-vdagent` restart override, the `vm-display-scale` watcher, GNOME animations off, and keeping KeePassXC, Syncthing, and the Flathub apps off the machine |
 | `work` | the `workMachines` list in `.chezmoidata.toml` | the keys a machine registers with the personal GitHub account, and whether it installs Amp and deploys the Amp runner |
 | `desktop` | a managed Fedora host with `gnome-shell` on `PATH` | the desktop set-up |
-| `devserver` | a managed Fedora host without `gnome-shell` on `PATH` | the dev-server set-up |
+| `headless` | a managed Fedora host without `gnome-shell` on `PATH` | the headless set-up |
 | `transient` | a non-Fedora host, a container, an Amp orb, or a hostname outside `managedHosts` | the portable set-up |
 
-One derivation writes the three profile flags, so they exclude each other.
-Virtualization is not detected: `vm` names the managed VMs, so an unlisted VM
-is transient and never reaches the VM policy. Init persists the data, so a
-change to a value or to the source needs `chezmoi init` again; `install.sh`
-passes its arguments to `chezmoi apply`.
+One derivation writes the three profile flags, so they exclude each other. Init
+persists the data, so a change to a value or to the source needs `chezmoi init`
+again; `install.sh` passes its arguments to `chezmoi apply`.
 
-KeePassXC is installed on Linux desktops only, derived as `desktop && !vm`. It
-keeps its own settings and database, so `~/.config/keepassxc` stays unmanaged.
+KeePassXC is installed on Linux desktops only. It keeps its own settings and
+database, so `~/.config/keepassxc` stays unmanaged.
 
 ## Set-ups
 
@@ -35,9 +32,8 @@ refused, and what an earlier apply left there stays.
 
 | Set-up | Selected by | Installs | Configures | Identity and services |
 | --- | --- | --- | --- | --- |
-| desktop | a managed Fedora host with `gnome-shell` on `PATH` | the Fedora base CLI set, then Ghostty, GNOME extension support, KeePassXC, Syncthing, `wl-clipboard`, OpenCode Desktop, ChatGPT Desktop (Codex); Flathub Signal, Table Habit, Telegram and Zotero, plus Spotify on x86_64 | shell, Vim, tmux, Git with the LFS filter, agent instructions, Ghostty and its themes, topgrade, mise with claude-code, zig, exercism and rust, GNOME Shell extensions, the Firefox homepage policy, unattended dnf updates, GNOME Software update downloads off, Syncthing autostart | passphrase-protected machine key registered on GitHub for signing; existing sudo policy; Amp runner |
-| desktop, VM | `desktop` with `vm = true` | the desktop set minus KeePassXC, Syncthing, and the Flathub apps (and Amp on a `work` machine) | the desktop configuration with GNOME animations off, minus the Syncthing autostart entry | passphrase-less machine key registered on GitHub for signing, passwordless sudo; `vm-display-scale` service; Amp runner, except on a `work` machine |
-| devserver | a managed Fedora host without `gnome-shell` on `PATH` | the Fedora base CLI set, the Amp CLI | shell, Vim, tmux, Git, agent instructions, the managed SSH configuration, topgrade, mise with claude-code, zig and exercism, unattended dnf updates | passphrase-less machine key registered for signing only, no sudo grant, no password manager; Amp runner |
+| desktop | a managed Fedora host with `gnome-shell` on `PATH` | the Fedora base CLI set, then Ghostty, GNOME extension support, KeePassXC, Syncthing, `wl-clipboard`, OpenCode Desktop, ChatGPT Desktop (Codex), plus the Amp CLI and Amp Desktop unless `work`; Flathub Signal, Table Habit, Telegram and Zotero, plus Spotify on x86_64 | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, Ghostty and its themes, topgrade, mise with claude-code, zig, exercism and rust, GNOME Shell extensions, the Firefox homepage policy, unattended dnf updates, GNOME Software update downloads off, Syncthing autostart | passphrase-protected machine key registered on GitHub for signing; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
+| headless | a managed Fedora host without `gnome-shell` on `PATH` | the Fedora base CLI set, plus the Amp CLI unless `work` | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, topgrade, mise with claude-code, zig, exercism and rust, unattended dnf updates | passphrase-less machine key registered on GitHub for signing (except on a `work` machine), no password manager; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
 | portable | a non-Fedora host, a container, an Amp orb, or a hostname outside `managedHosts` | nothing | `~/.vimrc` with its plug snapshot, `~/.bin/git-cleanup`, the agent instructions | none: no keys, no allowlist, no runner, no sudo, no packages |
 
 `work` changes the identity and Amp: the machine keeps its profile's other
@@ -77,16 +73,16 @@ to `chezmoi apply`.
   fresh home, or delete the keys, allowlist, and agent units yourself.
 
 `managedHosts` lists the chezmoi targets as lowercase short hostnames,
-compared after stripping a `.local` suffix. Add a physical machine before its
-first full apply, and run `chezmoi init` after changing the list. An absent
-list makes every host transient.
+compared after stripping a `.local` suffix. Add a machine before its first
+full apply, and run `chezmoi init` after changing the list. An absent list
+makes every host transient.
 
 ## SSH identity
 
 `run_once_after_10-ssh-identity.sh.tmpl` creates a missing machine key and
 registers its public key with GitHub for `andreterroir`, as a signing key. A
-desktop keeps its passphrase; VM and server keys are created without one, and
-an existing encrypted key there stops the script with instructions to run
+desktop keeps its passphrase; headless keys are created without one, and an
+existing encrypted key there stops the script with instructions to run
 `ssh-keygen -p -f ~/.ssh/id_ed25519` and leave the new passphrase empty.
 
 Machine keys are the identity remote servers authorize. Every managed machine
@@ -130,19 +126,13 @@ machine registers a new signing key.
 
 ## Sudo policy
 
-`run_onchange_before_00-vm-sudo.sh.tmpl` installs a VM-only, root-owned `0440`
-rule at `/etc/sudoers.d/99-chezmoi-<uid>` before package installation. It
-validates the rule with `visudo` before activation and checks passwordless
-sudo without a cached credential, so the first apply needs a terminal and the
-user's existing sudo password. No sudo grant is installed on remote servers;
-remove any pre-existing grant there, or on a VM reclassified as a non-VM,
-before applying again.
-
-`run_onchange_before_01-sudo-timeout.sh.tmpl` installs a non-VM,
-root-owned `0440` rule at `/etc/sudoers.d/99-chezmoi-timestamp` before
-package installation, raising sudo's credential timeout to 90 minutes
-(upstream default 5) where password sudo stays. It follows the same
-validate-then-rename install as the VM rule.
+`run_onchange_before_01-sudo-timeout.sh.tmpl` installs a root-owned `0440`
+rule at `/etc/sudoers.d/99-chezmoi-timestamp` before package installation on
+non-transient hosts, validating a staged file with `visudo` before renaming it
+into place. It raises sudo's credential timeout to 90 minutes (upstream
+default 5) where password sudo stays. This repository installs no passwordless
+sudo grant: cloud images or VM provisioners that want one provide their own
+`/etc/sudoers.d` rule, alongside which the timeout override is a no-op.
 
 ## Packages and sources
 
@@ -162,7 +152,7 @@ where its Flathub package is x86_64-only.
 
 ### RTL8761BU Bluetooth firmware candidate
 
-On non-VM Fedora desktops, every apply checks for USB `2357:0604` (TP-Link UB500 V3)
+On Fedora desktops, every apply checks for USB `2357:0604` (TP-Link UB500 V3)
 and, if present, installs a candidate RTL8761BU firmware override. Checking on
 every apply lets a later-connected adapter be detected; it does not watch for
 hotplug. The script downloads the official [TP-Link Windows driver archive](https://static.tp-link.com/upload/driver/2025/202503/20250314/UB500_V3_Win10_Win11.zip),
@@ -219,35 +209,6 @@ download updates and stage offline updates for the next reboot,
 `org.gnome.software download-updates = false`, into `/etc/dconf/db/local.d` and
 runs `dconf update`. The user's own explicit setting still wins.
 
-A VM guest whose host OpenGL stops below 4.3 cannot run Ghostty's default
-renderer: virgl exposes the host's ceiling, such as Apple's OpenGL 4.1, and
-Ghostty requires 4.3. Fedora desktop VMs therefore get a drop-in for
-`app-com.mitchellh.ghostty.service` and a `~/.bin/ghostty` wrapper, covering
-D-Bus and shell launches, with `LIBGL_ALWAYS_SOFTWARE=1` rendering through
-llvmpipe and its OpenGL 4.6. The gate does not probe the host. systemd reads a
-drop-in only when it loads the unit, so reload the user manager or log out
-once after the apply that writes it.
-
-Clipboard sharing with a SPICE host needs the guest's user-session
-`spice-vdagent`, and that agent exits when a display resize fails: the X screen
-under XWayland has to follow the compositor's outputs, so the size the host asks
-for comes back as `BadMatch` rather than a memory shortage. The package ships
-the unit with `Restart=no`, so one failed resize leaves the clipboard dead until
-the next login. Fedora VMs therefore get a drop-in for `spice-vdagent.service`
-that restarts it on failure and disables the start limit, which would otherwise
-end the restart budget of a resize burst in `failed`. Reload the user manager
-once after the apply, as for Ghostty.
-
-Dynamic SPICE display resizes also reset GNOME's per-mode scale in
-`~/.config/monitors.xml` when a new resolution appears on `Virtual-1`. Desktop
-VMs therefore get `~/.bin/vm-display-scale` and `vm-display-scale.service`,
-which listens for `org.gnome.Mutter.DisplayConfig` `MonitorsChanged` signals
-and sets `Virtual-1` via `gdctl` to 200% for modes taller than 1440px (e.g.
-MacBook Retina or 4K) and 100% otherwise (e.g. 1440p and below).
-
-Fedora desktop VMs disable GNOME animations through the user setting
-`org.gnome.desktop.interface enable-animations`.
-
 ## GNOME Shell extensions
 
 `run_onchange_set-up-gnome-shell-extensions.sh.tmpl` runs on Fedora desktops
@@ -262,11 +223,10 @@ key the Shell watches, so a fresh install takes effect at the next login.
 ## Syncthing
 
 `run_onchange_install-linux-packages.sh.tmpl` installs Syncthing on Fedora
-desktops that are not VMs, and
-`private_dot_config/autostart/symlink_syncthing-start.desktop` registers the
-packaged launcher with XDG autostart. Devices and folders stay unmanaged: each
-host keeps its own device key and a config Syncthing rewrites at runtime, under
-`~/.local/state/syncthing`.
+desktops, and `private_dot_config/autostart/symlink_syncthing-start.desktop`
+registers the packaged launcher with XDG autostart. Devices and folders stay
+unmanaged: each host keeps its own device key and a config Syncthing rewrites
+at runtime, under `~/.local/state/syncthing`.
 
 The `obsidian` device is the standard introducer: mark it as one on every
 desktop, and it shares Sync, Documents, and notes. An introducer adds a device
@@ -292,7 +252,7 @@ so no stray server is left behind.
 
 `run_onchange_after_amp-runner.sh.tmpl` enables the systemd user unit
 `~/.config/systemd/user/amp-runner.service` on every machine with a desktop or
-dev-server profile, except a `work` machine. It runs `amp --no-tui` from
+headless profile, except a `work` machine. It runs `amp --no-tui` from
 `~/code`, names the runner after the hostname, serves `~/code/dotfiles` and
 discovers the other checkouts beneath `~/code`, so threads can be created on
 the machine from ampcode.com. Linger keeps it up without a login, and the unit
@@ -321,8 +281,8 @@ them, and the Amp apps' **Allow Portals** switches stay manual.
 
 Running the runner on every non-transient machine is deliberate, so threads
 reach every machine from ampcode.com. The cost is that whoever controls that
-Amp account can run code there, and as root through a VM's passwordless sudo;
-share a runner workspace only with people trusted on the machine.
+Amp account can run code there, including as root where passwordless sudo is
+present; share a runner workspace only with people trusted on the machine.
 
 `private_dot_config/private_amp/modify_settings.json` enables
 `amp.runner.env.enabled`, so runner threads get the Secrets & Env Vars

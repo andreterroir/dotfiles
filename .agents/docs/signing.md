@@ -47,10 +47,10 @@ agent and, on a signature request, runs `ssh-add` for the matching key itself.
 An encrypted key is left to gcr, which stores its passphrase at the first
 signature, because a login-shell `ssh-add` would prompt every time.
 
-### Dev servers
+### Headless machines
 
-Nothing runs an agent for the machine key: dev servers and VMs sign with the
-key file directly, and their keys have no passphrase. A forwarded agent, when
+Nothing runs an agent for the machine key: headless machines sign with the key
+file directly, and their keys have no passphrase. A forwarded agent, when
 present, serves SSH clients without holding that key.
 
 ## Verification

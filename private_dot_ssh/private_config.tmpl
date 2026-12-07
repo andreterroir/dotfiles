@@ -1,6 +1,6 @@
 Include ~/.ssh/local_config
 Host *
-{{- if not .vm }}
+{{- if .desktop }}
 	AddKeysToAgent yes
 {{- end }}
 	HashKnownHosts no

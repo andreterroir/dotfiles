@@ -1,4 +1,4 @@
-{{- if not (and (hasKey . "desktop") (hasKey . "devserver") (hasKey . "transient") (hasKey . "work")) -}}
+{{- if not (and (hasKey . "desktop") (hasKey . "headless") (hasKey . "transient") (hasKey . "work")) -}}
 {{- fail "Profile data is missing; run chezmoi init before apply or update" -}}
 {{- end -}}
 {{- $desktop := .desktop -}}
@@ -9,17 +9,6 @@ license
 readme.md
 plug-snapshot.vim
 install.sh
-{{ if not (and $desktop .vm) -}}
-# Ghostty's software-GL shims and Virtual-1 scale watcher are for desktop VMs
-.config/systemd/user/app-com.mitchellh.ghostty.service.d
-.bin/ghostty
-.bin/vm-display-scale
-.config/systemd/user/vm-display-scale.service
-{{ end -}}
-{{ if not .vm -}}
-# the SPICE guest session agent only exists in VMs
-.config/systemd/user/spice-vdagent.service.d
-{{ end -}}
 {{ if $transient -}}
 # portable files only
 10-ssh-identity.sh
@@ -53,8 +42,6 @@ amp-runner.sh
 {{ if not $desktop -}}
 # desktop-only configuration
 .bin/swap_ctrl_caps
-.config/ghostty
-{{ end -}}
-{{ if not (and $desktop (not .vm)) -}}
 .config/autostart/syncthing-start.desktop
+.config/ghostty
 {{ end -}}
