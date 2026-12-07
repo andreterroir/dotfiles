@@ -221,10 +221,11 @@ desktops and `run_onchange_set-up-gnome-shell-extensions.sh.tmpl` enables it;
 
 | Key | Action |
 | --- | --- |
-| `Super+\` | toggle the dropdown terminal (global, works from any app) |
+| `Ctrl+Super+\` | toggle the dropdown terminal (global, works from any app) |
 
-`Super+\` replaces ddterm's `F12` default, which would take F12 away from every
-application, browsers' DevTools included.
+`Ctrl+Super+\` replaces ddterm's `F12` default, which would take F12 away from
+every application, browsers' DevTools included, and avoids colliding with macOS
+host `Cmd+\` grabs inside VMs.
 
 ## Window management
 
