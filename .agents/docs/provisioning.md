@@ -136,6 +136,11 @@ sudo grant: cloud images or VM provisioners that want one provide their own
 
 ## Packages and sources
 
+The Fedora base CLI set includes Terra's `ghostty-terminfo`, so desktop and
+headless machines accept SSH sessions with `TERM=xterm-ghostty`. This installs
+the terminal description tmux needs without the Ghostty GUI. Fedora's
+`ncurses-term` entry named `ghostty` does not provide `xterm-ghostty`.
+
 Fedora takes codex, Ghostty, mise, opencode-cli, and topgrade from Terra, whose
 main repository is enough: do not enable `terra-release-extras`, `-mesa`, or
 `-multimedia`. Non-work Fedora desktops take Amp Desktop from Amp's own dnf
