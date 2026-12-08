@@ -99,10 +99,6 @@ Treat a request to ship (or to integrate into `main`) as confirmation to apply:
 fast-forward `main`, push, then apply (if not already applied) and report what
 changed.
 
-When pushing changes, if `gh` is authenticated as another account, switch to
-`andreterroir` (`gh auth switch --user andreterroir`) without asking, push,
-and switch back to the previous account afterwards.
-
 The full apply is for managed machines only. A transient environment never
 receives shipped changes that way: update its checkout and re-run
 `./install.sh`.
@@ -110,10 +106,10 @@ receives shipped changes that way: update its checkout and re-run
 ## Machines
 
 The machines chezmoi manages. The Role column records the profile; `work` comes
-from the `workMachines` list, which decides the keys a machine registers with
-the personal GitHub account and whether it installs Amp and deploys the Amp
-runner. What a profile provides is described in the
-[Provisioning model](.agents/docs/provisioning.md#profile-data).
+from the `workMachines` list, which decides Git identity and signing defaults,
+the keys a machine registers with the personal GitHub account, and whether it
+installs Amp and deploys the Amp runner. What a profile provides is described
+in the [Provisioning model](.agents/docs/provisioning.md#profile-data).
 
 | Hostname | OS | Role | Notes |
 | --- | --- | --- | --- |

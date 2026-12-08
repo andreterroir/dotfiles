@@ -41,12 +41,16 @@ shell. When a command needs user input, give the user a heads up on what it
 will do, wait for their go-ahead, then run it in a pop-up `ptyxis` terminal
 window. Wait for the command to complete and analyze the results.
 
-## Git Signing
+## Git Identity and Signing
 
-All commits use the machine-local SSH key by default, including interactive
-and automated commits. Respect repository-level signing overrides: sign with
-the key a repository requires, and fail rather than fall back to the machine
-key when it is unavailable.
+Personal repositories under `~/code/` always use `André Terroir
+<andre@terroir.systems>` as author and committer. Follow the machine's
+`commit.gpgsign` setting: personal managed machines sign with the
+machine-local SSH key by default (interactive and automated commits
+alike), while work hosts and `work` machines leave commits unsigned and
+never sign with a work SSH key. Respect repository-level signing
+overrides: sign with the key a repository requires, and fail rather than
+fall back to the machine key when it is unavailable.
 
 ## After Making Changes
 
@@ -87,8 +91,13 @@ instructions (e.g., repo-level `AGENTS.md` or `CONTRIBUTING.md`):
 
 Before pushing to a remote with the `andreterroir` `gh` identity, verify that
 the commits being published use a matching author and committer identity
-(agent identities are allowed). If any commit uses a different identity, stop
-and ask the user before pushing.
+(agent identities are allowed) and are not signed with an unregistered work
+key. If any commit uses a different identity or is signed with an unregistered
+work key, stop and ask the user before pushing.
+
+When pushing to an `andreterroir` remote, if `gh` is authenticated as another
+account, switch to `andreterroir` (`gh auth switch --user andreterroir`)
+without asking, push, and switch back to the previous account afterwards.
 
 ## Pull Requests
 
