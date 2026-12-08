@@ -12,7 +12,7 @@ require_terminal() {
 }
 {{ end -}}
 
-# Every machine signs commits with its own ed25519 key by default.
+# Every managed machine gets its own ed25519 key; personal machines sign with it.
 MACHINE_KEY="$HOME/.ssh/id_ed25519"
 if { [ -f "$MACHINE_KEY" ] && [ ! -f "$MACHINE_KEY.pub" ]; } ||
 	{ [ ! -f "$MACHINE_KEY" ] && [ -f "$MACHINE_KEY.pub" ]; }; then
@@ -28,7 +28,7 @@ if [ ! -f "$MACHINE_KEY" ]; then
 fi
 {{ if .headless -}}
 if ! ssh-keygen -y -P '' -f "$MACHINE_KEY" > /dev/null 2>&1; then
-	echo "error: machine key must have no passphrase for unattended signing; run ssh-keygen -p -f $MACHINE_KEY from a terminal and leave the new passphrase empty" >&2
+	echo "error: machine key must have no passphrase on headless machines; run ssh-keygen -p -f $MACHINE_KEY from a terminal and leave the new passphrase empty" >&2
 	exit 1
 fi
 {{ end -}}
@@ -92,7 +92,7 @@ fi
 
 echo '>registering key on GitHub as a signing key'
 gh ssh-key add "$PUBLIC_KEY" \
-	--title "$(whoami)@$(hostname -s)-$(basename "$PUBLIC_KEY" .pub)" --type signing
+	--title "$(hostname -s)" --type signing
 
 # Drop the admin scope again: a token that keeps it lets any process running as
 # this user add SSH keys to the account. Not fatal, since the key is registered.
