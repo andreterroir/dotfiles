@@ -144,8 +144,10 @@ around these.
 | `C-y` | copy the line and leave |
 | `Enter` | copy the selection to `wl-copy` and leave (Linux desktops only) |
 
-`set-clipboard on` lets programs that emit OSC 52 write the clipboard through
-tmux; Vim does not use that path.
+`set-clipboard on` lets copy mode and programs that emit plain OSC 52 write the
+clipboard through tmux, and `allow-passthrough on` forwards `\ePtmux;...\e\\`
+passthrough sequences (such as OpenCode's OSC 52 writes) from visible panes;
+Vim does not use either path.
 
 tmux-open adds copy-mode `o` and `C-o` to open the selection in the system
 application or in `$EDITOR`, and its search-engine keys stay unbound because
