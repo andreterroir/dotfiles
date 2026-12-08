@@ -13,7 +13,7 @@ apply with "run chezmoi init before apply or update", and no key has a switch.
 
 | Key | Chosen by | Selects |
 | --- | --- | --- |
-| `work` | the `workMachines` list in `.chezmoidata.toml` | the keys a machine registers with the personal GitHub account, whether it installs Amp and deploys the Amp runner, and `uv` in `mise` |
+| `work` | the `workMachines` list in `.chezmoidata.toml` | Git identity and signing defaults, the keys a machine registers with the personal GitHub account, whether it installs Amp and deploys the Amp runner, and `uv` in `mise` |
 | `desktop` | a managed Fedora host with `gnome-shell` on `PATH` | the desktop set-up |
 | `headless` | a managed Fedora host without `gnome-shell` on `PATH` | the headless set-up |
 | `transient` | a non-Fedora host, a container, an Amp orb, or a hostname outside `managedHosts` | the portable set-up |
@@ -37,8 +37,10 @@ refused, and what an earlier apply left there stays.
 | portable | a non-Fedora host, a container, an Amp orb, or a hostname outside `managedHosts` | nothing | `~/.vimrc` with its plug snapshot, `~/.bin/git-cleanup`, the agent instructions | none: no keys, no allowlist, no runner, no sudo, no packages |
 
 `work` changes the identity, Amp, and `mise`: the machine keeps its profile's other
-installs, configuration, and services, creates its machine key, registers
-nothing with the personal GitHub account, skips Amp (CLI, Desktop,
+installs, configuration, and services, creates its machine key without
+registering it on GitHub, leaves Git commits unsigned (scoping `~/code/` to
+`André Terroir` via `~/.gitconfig.personal` and leaving work directories to
+untracked `~/.gitconfig.local`), skips Amp (CLI, Desktop,
 settings, credential helper, and [Amp runner](#amp-runner)), and adds `uv` to
 `mise`. `slate-vm-work` is the only one today.
 
@@ -94,10 +96,11 @@ more keys than a server tries (six attempts by default), so pin an intended
 identity there with `IdentityFile` and `IdentitiesOnly`.
 
 A `work` machine stops after creating its key: no `gh` login, no registration,
-and nothing about it reaches the personal GitHub account. Its commits sign
-with that key and verify only where `~/.allowed_signers` lists it, and a
-refresh rebuilds that file from GitHub's keys, so an entry added by hand is
-lost and GitHub shows the commits unverified. The flag stops future
+and nothing about it reaches the personal GitHub account. `~/.gitconfig` leaves
+global `[user]` and `commit.gpgsign` unset there, so commits stay unsigned and
+the work key never signs commits; `~/code/` is scoped to the personal identity
+via `~/.gitconfig.personal`, and work repositories are configured in untracked
+`~/.gitconfig.local`. The flag stops future
 registration only, so a machine marked `work` later keeps what it registered
 until `gh ssh-key delete`.
 

@@ -1,14 +1,18 @@
+{{- if not .work -}}
 [user]
 	name = André Terroir
 	email = {{ .gitEmail }}
 	signingKey = "{{ .chezmoi.homeDir }}/.ssh/id_ed25519"
+{{ end -}}
 [gpg]
 	format = ssh
 [gpg "ssh"]
 	allowedSignersFile = ~/.allowed_signers
 [commit]
 	verbose = true
+{{- if not .work }}
 	gpgsign = true
+{{- end }}
 [core]
 	excludesfile = ~/.gitignore
 	# keeps the message when a commit fails, such as a missing signing key
@@ -45,3 +49,7 @@
 {{- end }}
 [include]
 	path = ~/.gitconfig.local
+{{- if .work }}
+[includeIf "gitdir:~/code/"]
+	path = ~/.gitconfig.personal
+{{- end }}

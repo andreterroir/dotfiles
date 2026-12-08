@@ -1,10 +1,17 @@
 # Commit signing
 
-On managed machines, `~/.gitconfig` sets `commit.gpgsign`, so every commit is
-signed with SSH keys (`gpg.format = ssh`). All machines sign with their own
+On personal managed machines (`work = false`), `~/.gitconfig` sets
+`commit.gpgsign`, so every commit is signed with SSH keys
+(`gpg.format = ssh`). Those machines sign with their own
 `~/.ssh/id_ed25519`, interactive and automated commits alike. This set-up
 provisions no hardware-backed identity, though an override can still select a
 key it no longer manages.
+
+On `work` machines, `~/.gitconfig` omits global `[user]` and `commit.gpgsign`,
+so commits remain unsigned and the machine's work SSH key is never used to
+sign commits. `[includeIf "gitdir:~/code/"]` includes `~/.gitconfig.personal`
+for `André Terroir <andre@terroir.systems>`, while work directories rely on
+untracked `~/.gitconfig.local`.
 
 A machine-key signature identifies the signing key, not a human presence
 check: anyone with the key can sign, including automation. Authentication and
@@ -17,7 +24,7 @@ key provisioning are separate policies, described in the
 
 | Setting | Value | Purpose |
 | --- | --- | --- |
-| `user.signingKey` | absolute path to `~/.ssh/id_ed25519` | selects this machine's private key |
+| `user.signingKey` | absolute path to `~/.ssh/id_ed25519` (`work = false` only) | selects this machine's private key |
 | `gpg.ssh.allowedSignersFile` | `~/.allowed_signers` | verifies signatures |
 
 Transient environments omit these settings, leaving signing to an
@@ -57,10 +64,10 @@ present, serves SSH clients without holding that key.
 
 `run_once_after_allowed-signers.sh.tmpl` rewrites `~/.allowed_signers` from
 GitHub's `ssh_signing_keys` under the principal `andre@terroir.systems`, so
-every machine verifies every other machine's signature. A `work` machine
-registers no key, so its signatures verify nowhere, and an entry added by hand
-is lost at the next refresh. The script runs once, so refresh the file on the
-other machines after a machine registers a new signing key; see
+every machine verifies every personal machine's signature. A `work` machine
+registers no key and leaves commits unsigned, so `~/.allowed_signers` verifies
+personal commits there as well. The script runs once, so refresh the file on
+the other machines after a machine registers a new signing key; see
 [One-shot set-up scripts](provisioning.md#one-shot-set-up-scripts).
 
 ```

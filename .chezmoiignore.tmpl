@@ -28,6 +28,7 @@ gh-git-protocol.sh
 .config/topgrade.toml
 .bin/git-editor
 .gitconfig
+.gitconfig.personal
 .gitignore
 .ssh
 .tmux.conf
@@ -38,6 +39,8 @@ tmux-plugins.sh
 amp-runner.sh
 .config/amp
 .config/systemd/user/amp-runner.service
+{{ else -}}
+.gitconfig.personal
 {{ end -}}
 {{ if not $desktop -}}
 # desktop-only configuration
