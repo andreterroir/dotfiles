@@ -124,6 +124,9 @@ desktops upgrade in place between releases; see
 
 ## Boundaries
 
+- Prefer package sources in order: Fedora official repositories -> Terra ->
+  `mise`, using a later source only when earlier ones lack the tool or a
+  sufficiently recent version.
 - This is a public GitHub repository: no change may include private information
   that cannot be freely disclosed. Raise a concern before publishing anything
   that might be sensitive.
