@@ -14,9 +14,11 @@ fi
 sudo dnf install -y \
 	ShellCheck \
 	bash-completion \
+	cargo \
 	chezmoi \
 	codex \
 	dnf5-plugin-automatic \
+	exercism \
 	fd-find \
 	fzf \
 	gh \
@@ -28,16 +30,20 @@ sudo dnf install -y \
 	jq \
 	make \
 	mise \
-	opencode-cli \
+{{ if .work }}	nodejs-npm \
+{{ end }}	opencode-cli \
 	remove-retired-packages \
 	ripgrep \
+	rust \
 	tmux \
 	topgrade \
 	tree \
 	unzip \
-	vim-enhanced \
+{{ if .work }}	uv \
+{{ end }}	vim-enhanced \
 	wget2-wget \
-	xz
+	xz \
+	zig
 
 {{ if .desktop -}}
 {{ if not .work -}}

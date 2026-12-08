@@ -13,7 +13,7 @@ apply with "run chezmoi init before apply or update", and no key has a switch.
 
 | Key | Chosen by | Selects |
 | --- | --- | --- |
-| `work` | the `workMachines` list in `.chezmoidata.toml` | Git identity and signing defaults, the keys a machine registers with the personal GitHub account, whether it installs Amp and deploys the Amp runner, and `uv` in `mise` |
+| `work` | the `workMachines` list in `.chezmoidata.toml` | Git identity and signing defaults, the keys a machine registers with the personal GitHub account, whether it installs Amp and deploys the Amp runner, and `nodejs-npm` and `uv` in the Fedora base set |
 | `desktop` | a managed Fedora host with `gnome-shell` on `PATH` | the desktop set-up |
 | `headless` | a managed Fedora host without `gnome-shell` on `PATH` | the headless set-up |
 | `transient` | a non-Fedora host, a container, an Amp orb, or a hostname outside `managedHosts` | the portable set-up |
@@ -32,17 +32,17 @@ refused, and what an earlier apply left there stays.
 
 | Set-up | Selected by | Installs | Configures | Identity and services |
 | --- | --- | --- | --- | --- |
-| desktop | a managed Fedora host with `gnome-shell` on `PATH` | the Fedora base CLI set, then Ghostty, GNOME extension support, KeePassXC, Syncthing, `wl-clipboard`, OpenCode Desktop, ChatGPT Desktop (Codex), plus the Amp CLI and Amp Desktop unless `work`; Flathub Signal, Table Habit, Telegram and Zotero, plus Spotify on x86_64 | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, Ghostty and its themes, topgrade, mise with claude-code, zig, exercism and rust (plus `uv` on `work`), GNOME Shell extensions, the Firefox homepage policy, unattended dnf updates, GNOME Software update downloads off, Syncthing autostart | passphrase-protected machine key registered on GitHub for signing; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
-| headless | a managed Fedora host without `gnome-shell` on `PATH` | the Fedora base CLI set, plus the Amp CLI unless `work` | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, topgrade, mise with claude-code, zig, exercism and rust (plus `uv` on `work`), unattended dnf updates | passphrase-less machine key registered on GitHub for signing (except on a `work` machine), no password manager; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
+| desktop | a managed Fedora host with `gnome-shell` on `PATH` | the Fedora base CLI set (plus `nodejs-npm` and `uv` on `work`), then Ghostty, GNOME extension support, KeePassXC, Syncthing, `wl-clipboard`, OpenCode Desktop, ChatGPT Desktop (Codex), plus the Amp CLI and Amp Desktop unless `work`; Flathub Signal, Table Habit, Telegram and Zotero, plus Spotify on x86_64 | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, Ghostty and its themes, topgrade, mise with claude-code, GNOME Shell extensions, the Firefox homepage policy, unattended dnf updates, GNOME Software update downloads off, Syncthing autostart | passphrase-protected machine key registered on GitHub for signing; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
+| headless | a managed Fedora host without `gnome-shell` on `PATH` | the Fedora base CLI set (plus `nodejs-npm` and `uv` on `work`), plus the Amp CLI unless `work` | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, topgrade, mise with claude-code, unattended dnf updates | passphrase-less machine key registered on GitHub for signing (except on a `work` machine), no password manager; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
 | portable | a non-Fedora host, a container, an Amp orb, or a hostname outside `managedHosts` | nothing | `~/.vimrc` with its plug snapshot, `~/.bin/git-cleanup`, the agent instructions | none: no keys, no allowlist, no runner, no sudo, no packages |
 
-`work` changes the identity, Amp, and `mise`: the machine keeps its profile's other
-installs, configuration, and services, creates its machine key without
-registering it on GitHub, leaves Git commits unsigned (scoping `~/code/` to
-`André Terroir` via `~/.gitconfig.personal` and leaving work directories to
-untracked `~/.gitconfig.local`), skips Amp (CLI, Desktop,
-settings, credential helper, and [Amp runner](#amp-runner)), and adds `uv` to
-`mise`. `slate-vm-work` is the only one today.
+`work` changes the identity, packages, and Amp: the machine keeps its
+profile's other installs, configuration, and services, creates its machine key
+without registering it on GitHub, leaves Git commits unsigned (scoping `~/code/`
+to `André Terroir` via `~/.gitconfig.personal` and leaving work directories to
+untracked `~/.gitconfig.local`), adds `nodejs-npm` and `uv` to the Fedora base
+CLI set, and skips Amp (CLI, Desktop, settings, credential helper, and
+[Amp runner](#amp-runner)). `slate-vm-work` is the only one today.
 
 ## Portable set-up
 
