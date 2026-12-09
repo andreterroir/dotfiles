@@ -116,7 +116,8 @@ in the [Provisioning model](.agents/docs/provisioning.md#profile-data).
 | x1 | Fedora Linux | desktop | the workstation laptop; GitHub holds its machine key for authentication by convention, outside the set-up |
 | black | Fedora Linux | desktop | the desktop workstation |
 | slate-vm-work | Fedora Linux | headless | the managed work VM; `work`, so it registers no keys with the personal GitHub account |
-| slate-vm-personal | Fedora Linux | headless | the personal VM |
+| slate-vm-personal | Fedora Linux | headless | a personal VM |
+| lima-chalk | Fedora Linux | headless | a personal Lima VM on a Mac, instance `chalk`; Lima prefixes guest hostnames with `lima-` |
 
 Hostnames are compared lowercase, with a `.local` suffix stripped. Fedora
 desktops upgrade in place between releases; see

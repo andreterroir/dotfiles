@@ -8,6 +8,7 @@ managedHosts = [
     "black",
     "slate-vm-work",
     "slate-vm-personal",
+    "lima-chalk",
 ]
 workMachines = [
     "slate-vm-work",
