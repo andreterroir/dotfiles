@@ -4,7 +4,7 @@ Description=Amp runner serving ~/code
 [Service]
 Type=simple
 WorkingDirectory=%h/code
-# Threads inherit this service's environment, so mirror ~/.bash_profile's PATH and RUSTUP_HOME.
+# Threads inherit this service's environment, so mirror ~/.profile's PATH and RUSTUP_HOME.
 Environment=PATH=%h/.local/share/mise/shims:%h/.cargo/bin:%h/.cache/go/bin:%h/.bin:%h/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=RUSTUP_HOME=%h/.cache/rustup
 ExecStart=%h/.local/bin/amp --no-tui --runner-id %H --dir %h/code/dotfiles --discover-dirs --remote-control-portals

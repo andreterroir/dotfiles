@@ -57,9 +57,10 @@ to `chezmoi apply`.
   `~/Sync/cheatsheets` exists are the whole set-up. The package, sudo, and mise
   scripts render empty, and the tmux plugin script does not run.
 - The host keeps its own shell, Git, and tmux configuration: `~/.bashrc`,
-  `~/.bash_profile`, `~/.gitconfig`, `~/.tmux.conf`, `~/.gitignore`, and
-  `~/.bin/git-editor` stay as they are. A harness that owns those files keeps
-  its credential helper, hooks, and environment loading.
+  `~/.bash_profile`, `~/.profile`, `~/.gitconfig`, `~/.tmux.conf`,
+  `~/.gitignore`, and `~/.bin/git-editor` stay as they are. A harness that
+  owns those files keeps its credential helper, hooks, and environment
+  loading.
 - `~/.ssh`, `~/.config/amp`, `~/.config/mise`, `~/.config/opencode`,
   `~/.config/systemd`, and `~/.config/topgrade.toml` stay unmanaged, so a
   forwarded agent and the platform's own tool settings keep working.
@@ -264,7 +265,7 @@ headless profile, except a `work` machine. It runs `amp --no-tui` from
 `~/code`, names the runner after the hostname, serves `~/code/dotfiles` and
 discovers the other checkouts beneath `~/code`, so threads can be created on
 the machine from ampcode.com. Linger keeps it up without a login, and the unit
-puts `~/.bash_profile`'s user directories on `PATH`, because a thread inherits
+puts `~/.profile`'s user directories on `PATH`, because a thread inherits
 the service's environment rather than a login shell's.
 
 A `work` machine is gated rather than torn down: chezmoi stops deploying the

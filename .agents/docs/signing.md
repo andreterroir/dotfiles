@@ -49,7 +49,7 @@ get one.
 GNOME 46 moved SSH support into gcr's `gcr-ssh-agent`: a socket-activated
 systemd user socket at `$XDG_RUNTIME_DIR/gcr/ssh`. It relays to an OpenSSH
 agent and, on a signature request, runs `ssh-add` for the matching key itself.
-`dot_bash_profile.tmpl` exports the socket if the session has not, then adds
+`dot_profile.tmpl` exports the socket if the session has not, then adds
 `~/.ssh/id_ed25519` when `ssh-keygen -y -P ''` reads it without a passphrase.
 An encrypted key is left to gcr, which stores its passphrase at the first
 signature, because a login-shell `ssh-add` would prompt every time.

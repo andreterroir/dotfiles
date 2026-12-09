@@ -1,6 +1,6 @@
 #!/bin/false
-# shellcheck shell=bash
-# vi: ft=bash
+# shellcheck shell=sh
+# vi: ft=sh
 
 # Shared environment
 export RUSTUP_HOME="$HOME/.cache/rustup"
@@ -28,13 +28,14 @@ else
 	cores=$(getconf _NPROCESSORS_ONLN)
 fi
 export MAKEFLAGS="-j$cores"
+unset cores
 
 # Load local opencode config override if present
 if [ -f "$HOME/.config/opencode/opencode.local.json" ]; then
 	export OPENCODE_CONFIG="$HOME/.config/opencode/opencode.local.json"
 fi
+{{- if .desktop }}
 
-{{ if .desktop -}}
 # GNOME 46+ runs gcr-ssh-agent; use its socket when the session exports none
 if [ -z "${SSH_AUTH_SOCK:-}" ] && [ -S "${XDG_RUNTIME_DIR:-}/gcr/ssh" ]; then
 	export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
@@ -44,10 +45,10 @@ if [ -S "${SSH_AUTH_SOCK:-}" ] && [ -f "$HOME/.ssh/id_ed25519" ] &&
 	ssh-keygen -y -P '' -f "$HOME/.ssh/id_ed25519" >/dev/null 2>&1; then
 	ssh-add -q "$HOME/.ssh/id_ed25519" </dev/null 2>/dev/null || true
 fi
-{{ end -}}
+{{- end }}
 
 # Source machine-local login override
-[ -f "$HOME/.bash_profile.local" ] && source "$HOME/.bash_profile.local"
-
-# Source the interactive config
-[ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"
+if [ -f "$HOME/.profile.local" ]; then
+	# shellcheck source=/dev/null
+	. "$HOME/.profile.local"
+fi
