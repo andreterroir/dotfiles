@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 # The CLI owns this file, so merge the managed keys into its content.
 set -euo pipefail
-managed='{"$schema":"https://ampcode.com/cli-settings.schema.json","amp.remoteThreadCreation.enabled":true,"amp.runner.env.enabled":true}'
+# Formatted as jq prints it, so a first apply without jq matches later merges.
+managed='{
+  "$schema": "https://ampcode.com/cli-settings.schema.json",
+  "amp.remoteThreadCreation.enabled": true,
+  "amp.runner.env.enabled": true
+}'
 current=$(cat)
 if [ -z "$current" ]; then
 	printf '%s\n' "$managed"
