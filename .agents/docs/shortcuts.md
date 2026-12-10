@@ -191,12 +191,13 @@ across the whole stream, unlike `cut -b`, which restarts the range on every line
 
 ## git
 
-`dot_gitconfig.tmpl` sets one alias and the mergetool; `git cleanup` is a
+`dot_gitconfig.tmpl` sets two aliases and the mergetool; `git cleanup` is a
 separate script on `PATH`:
 
 | Command | Action |
 | --- | --- |
 | `git df` | `git diff --color-words` |
+| `git graph` | one line per commit of every branch, with the branch graph, date, author, refs and subject; takes `git log` arguments such as `-n 20` or a path |
 | `git cleanup` | delete local branches merged into the current one; `git cleanup -n` prints instead of deleting (`dot_bin/executable_git-cleanup`) |
 | `git mergetool` | open the conflict in Vim with `Gvdiffsplit!` |
 
