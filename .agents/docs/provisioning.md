@@ -33,7 +33,7 @@ refused, and what an earlier apply left there stays.
 | Set-up | Selected by | Installs | Configures | Identity and services |
 | --- | --- | --- | --- | --- |
 | desktop | a managed Fedora host with `gnome-shell` on `PATH` | the Fedora base CLI set (plus `nodejs-npm` and `uv` on `work`), then Ghostty, GNOME extension support, KeePassXC, Syncthing, `wl-clipboard`, OpenCode Desktop, ChatGPT Desktop (Codex), plus the Amp CLI and Amp Desktop unless `work`; Flathub Signal, Table Habit, Telegram and Zotero, plus Spotify on x86_64 | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, Ghostty and its themes, topgrade, mise with claude-code, GNOME Shell extensions, the Firefox homepage policy, unattended dnf updates, GNOME Software update downloads off, Syncthing autostart | passphrase-protected machine key registered on GitHub for signing; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
-| headless | a managed Fedora host without `gnome-shell` on `PATH` | the Fedora base CLI set (plus `nodejs-npm` and `uv` on `work`), plus the Amp CLI unless `work` | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, topgrade, mise with claude-code, unattended dnf updates | passphrase-less machine key registered on GitHub for signing (except on a `work` machine), no password manager; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
+| headless | a managed Fedora host without `gnome-shell` on `PATH` | the Fedora base CLI set (plus `nodejs-npm` and `uv` on `work`), the Rex server, plus the Amp CLI unless `work` | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, topgrade, mise with claude-code, unattended dnf updates | passphrase-less machine key registered on GitHub for signing (except on a `work` machine), no password manager; 90-minute sudo credential timeout; personal Rex server socket; Amp runner, except on a `work` machine |
 | portable | a non-Fedora host, a container, an Amp orb, or a hostname outside `managedHosts` | nothing | `~/.vimrc` with its plug snapshot, `~/.bin/git-cleanup`, the agent instructions | none: no keys, no allowlist, no runner, no sudo, no packages |
 
 `work` changes the identity, packages, and Amp: the machine keeps its
@@ -149,6 +149,7 @@ Fedora takes codex, Ghostty, mise, opencode-cli, and topgrade from Terra, whose
 main repository is enough: do not enable `terra-release-extras`, `-mesa`, or
 `-multimedia`. Non-work Fedora desktops take Amp Desktop from Amp's own dnf
 repository, installing `amp-desktop` alongside the rest of the system.
+Headless machines take `rex` from Superlogical's own signed dnf repository; see [Rex server](#rex-server).
 Fedora desktops also install the pinned official OpenCode
 Desktop RPM for their architecture, verified against OpenCode's published
 SHA-256 checksum, and bootstrap OpenAI's official ChatGPT Desktop RPM (which
@@ -270,9 +271,10 @@ the service's environment rather than a login shell's.
 
 A `work` machine is gated rather than torn down: chezmoi stops deploying the
 unit and the script, but a machine that already ran a runner keeps it, and its
-linger, until `systemctl --user disable --now amp-runner.service` and
-`loginctl disable-linger` run there. Dropping a machine from `workMachines`
-restores the unit but does not re-run the script, so enable it by hand.
+linger, until `systemctl --user disable --now amp-runner.service` runs there;
+keep linger on a headless machine, which the [Rex server](#rex-server) needs
+too. Dropping a machine from `workMachines` restores the unit but does not
+re-run the script, so enable it by hand.
 
 Enabling is the script's work: it writes the unit's `default.target.wants`
 link and turns linger on, so the runner starts with the next boot or login. No
@@ -302,3 +304,25 @@ package script installs `jq` leaves a non-empty file alone and the next apply
 merges it. Every thread on the runner can read those variables,
 including threads created remotely; a runner shared with `--share` injects
 only the workspace and project values.
+
+## Rex server
+
+Rex for Linux ships only the server and CLI, so only headless machines, work
+ones included, get it, as hosts that the Mac and iPhone apps reach. The
+package script writes `/etc/yum.repos.d/rex.repo` the way Rex's install script
+does, on the `stable` channel, and installs `rex`. Fedora's own `Rex` package
+is (R)?ex, an unrelated Perl tool that also owns `/usr/bin/rex`, so the
+package script stops with a message while it is installed; remove it and
+apply again.
+
+`run_onchange_after_rex-server.sh` enables the packaged user unit `rex.socket`
+and turns linger on, which is what `rex server install` does, without starting
+anything: the socket listens from the next boot, and the first `rex` command,
+local or over SSH, starts `rex.service`. Until then any `rex` command starts a
+short-lived server of its own. A run that exits early, because `rex` is missing
+or no user manager answers, counts as done, so enable the socket by hand with
+`systemctl --user enable rex.socket` once the precondition holds.
+
+A package upgrade never restarts the server, because a restart ends every
+session; restart `rex.service` when convenient to run the new version.
+`~/.config/rex/init.lua` stays unmanaged until there is something to change.

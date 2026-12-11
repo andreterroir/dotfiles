@@ -11,6 +11,24 @@ if ! rpm -q terra-release >/dev/null; then
 		terra-release terra-gpg-keys
 fi
 
+{{ if .headless -}}
+# Rex for Linux is only a server, so it goes on headless machines; its own dnf
+# repository, as its install script writes it. Fedora's Rex is unrelated.
+if rpm -q Rex >/dev/null 2>&1; then
+	echo ">Fedora's Perl Rex also owns /usr/bin/rex; run 'sudo dnf remove Rex' and apply again" >&2
+	exit 1
+fi
+sudo tee /etc/yum.repos.d/rex.repo >/dev/null <<'EOF'
+[rex]
+name=Rex (stable)
+baseurl=https://pkgs.superlogical.com/rex/rpm/stable/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://pkgs.superlogical.com/rex/keys/rex.asc
+EOF
+
+{{ end -}}
 sudo dnf install -y \
 	ShellCheck \
 	bash-completion \
@@ -33,7 +51,8 @@ sudo dnf install -y \
 {{ if .work }}	nodejs-npm \
 {{ end }}	opencode-cli \
 	remove-retired-packages \
-	ripgrep \
+{{ if .headless }}	rex \
+{{ end }}	ripgrep \
 	rust \
 	tmux \
 	topgrade \

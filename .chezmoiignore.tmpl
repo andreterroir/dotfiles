@@ -43,6 +43,10 @@ amp-runner.sh
 {{ else -}}
 .gitconfig.personal
 {{ end -}}
+{{ if not .headless -}}
+# the Rex server runs on headless machines only
+rex-server.sh
+{{ end -}}
 {{ if not $desktop -}}
 # desktop-only configuration
 .bin/swap_ctrl_caps
