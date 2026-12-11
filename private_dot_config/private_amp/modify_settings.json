@@ -2,6 +2,7 @@
 # The CLI owns this file, so merge the managed keys into its content.
 set -euo pipefail
 # Formatted as jq prints it, so a first apply without jq matches later merges.
+# shellcheck disable=SC2016 # "$schema" is a literal JSON key
 managed='{
   "$schema": "https://ampcode.com/cli-settings.schema.json",
   "amp.remoteThreadCreation.enabled": true,
