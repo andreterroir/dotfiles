@@ -61,18 +61,23 @@ operator-pending). It also maps `<leader>` itself to the which-key popup.
 `<leader>hu` unstages the whole buffer rather than a hunk: gitgutter has no
 unstage-hunk action.
 
-The clipboard maps exist only when Vim reports `+clipboard`, and the same
-block in `dot_vimrc` leaves them out of `g:which_key_map`. On a `-clipboard`
-build the keys are not defined at all, and the terminal's own copy and paste —
-tmux copy mode, or the terminal's selection — is the only path. That gap is
-deliberate: no OSC 52 helper fills it. Check a build with
-`vim --version | grep clipboard`.
+The clipboard maps exist when Vim reports `+clipboard`, or when a
+`+clipboard_provider` build, such as Fedora's `vim-enhanced`, loads Vim's
+bundled `osc52` package as its last `clipmethod`; otherwise `dot_vimrc`
+defines neither the keys nor their `g:which_key_map` labels. Over OSC 52 a
+yank reaches the clipboard of the terminal in front of you, locally or over
+SSH, through tmux and Rex. A paste asks that terminal for the clipboard:
+inside tmux, tmux answers from its newest paste buffer
+(`get-clipboard buffer`), so `<leader>p` brings back the last copy made in Vim
+or tmux on that machine; outside tmux, Ghostty asks before handing the
+clipboard over. Paste the local clipboard through the terminal instead. Check
+a build with `vim --version | grep clipboard`.
 
 | Key | Mode | Action |
 | --- | --- | --- |
-| `<leader>y` | n, v | yank to the system clipboard (`"+y`) |
+| `<leader>y` | n, v | yank to the clipboard (`"+y`) |
 | `<leader>Y` | n | yank to the end of the line (`"+y$`) |
-| `<leader>p` | n, v | paste from the system clipboard (`"+p`) |
+| `<leader>p` | n, v | paste from the clipboard (`"+p`) |
 | `<leader>P` | n | paste before the cursor (`"+P`) |
 
 Sessions have commands rather than keys: `:Load` restores the session for the
@@ -94,7 +99,7 @@ the labels come from `g:which_key_map` in `dot_vimrc`:
 | `<leader>;` | command-line |
 | `<leader>w` | write buffer |
 | `<leader>q` | quit with confirmation |
-| `<leader>y`, `<leader>Y`, `<leader>p`, `<leader>P` | clipboard labels, only on `+clipboard` builds |
+| `<leader>y`, `<leader>Y`, `<leader>p`, `<leader>P` | clipboard labels, only where the clipboard maps exist |
 
 A new leader map without an entry here appears unlabelled in the popup.
 

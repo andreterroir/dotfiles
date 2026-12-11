@@ -239,8 +239,17 @@ call s:Map('', '<leader>-', '<cmd>split<CR>')
 call s:Map('', '<leader><Bslash>', '<cmd>vsplit<CR>')
 call s:Map('n', '<C-w>c', '<cmd>call <SID>CentreClose()<CR>')
 
-" without +clipboard the terminal's own copy and paste is the only path
-if has('clipboard')
+" OSC 52 serves "+ where no display clipboard is reachable, such as over SSH;
+" tmux answers the support query itself, so skip detection
+if has('clipboard_provider')
+  let g:osc52_force_avail = 1
+  silent! packadd osc52
+  if has_key(v:clipproviders, 'osc52')
+    set clipmethod+=osc52
+  endif
+endif
+let s:clipboard = has('clipboard') || &clipmethod =~# '\<osc52\>'
+if s:clipboard
   call s:Map('n', '<leader>y', '"+y')
   call s:Map('v', '<leader>y', '"+y')
   call s:Map('n', '<leader>Y', '"+y$')
@@ -309,7 +318,7 @@ let g:which_key_map = {
       \ 'w': 'write buffer',
       \ 'q': 'quit with confirmation',
       \ }
-if has('clipboard')
+if s:clipboard
   let g:which_key_map['y'] = 'yank to clipboard'
   let g:which_key_map['Y'] = 'yank tail to clipboard'
   let g:which_key_map['p'] = 'paste from clipboard'
