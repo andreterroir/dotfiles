@@ -213,8 +213,14 @@ unlocked.
 `run_onchange_after_dnf-automatic.sh.tmpl` writes `/etc/dnf/automatic.conf` with
 `apply_updates = yes`, where the packaged default only downloads, and enables
 `dnf5-automatic.timer`: updates install daily as a live RPM transaction, and a
-kernel update takes effect at the next reboot. So GNOME Software does not also
-download updates and stage offline updates for the next reboot,
+kernel update takes effect at the next reboot. On desktops, it first imports
+ChatGPT's bundled package-signing keys and initializes DNF's separate repository
+metadata keyring, so the first unattended update needs no key approval. Both
+signature checks stay enabled; a failed key import or metadata fetch fails the
+apply so it can retry.
+
+So GNOME Software does not also download updates and stage offline updates for
+the next reboot,
 `run_onchange_gnome-software-updates.sh.tmpl` writes a system dconf default,
 `org.gnome.software download-updates = false`, into `/etc/dconf/db/local.d` and
 runs `dconf update`. The user's own explicit setting still wins.

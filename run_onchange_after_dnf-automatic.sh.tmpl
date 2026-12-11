@@ -3,6 +3,13 @@
 # vi: set ft=bash
 set -euo pipefail
 
+{{ if .desktop -}}
+# DNF verifies packages and repository metadata with separate keyrings.
+sudo rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-chatgpt*.asc
+sudo dnf makecache -y --refresh --repo=openai-chatgpt \
+	--setopt=openai-chatgpt.skip_if_unavailable=False
+
+{{ end -}}
 # The packaged default only downloads updates; this override installs them.
 config="$(mktemp)"
 trap 'rm -f "$config"' EXIT
