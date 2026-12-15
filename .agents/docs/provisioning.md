@@ -32,8 +32,8 @@ refused, and what an earlier apply left there stays.
 
 | Set-up | Selected by | Installs | Configures | Identity and services |
 | --- | --- | --- | --- | --- |
-| desktop | a managed Fedora host with `gnome-shell` on `PATH` | the Fedora base CLI set (plus `nodejs-npm` and `uv` on `work`), then Ghostty, GNOME extension support, KeePassXC, Syncthing, `wl-clipboard`, OpenCode Desktop, ChatGPT Desktop (Codex), plus the Amp CLI and Amp Desktop unless `work`; Flathub Signal, Table Habit, Telegram and Zotero, plus Spotify on x86_64 | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, Ghostty and its themes, topgrade, mise with claude-code, GNOME Shell extensions, the Firefox homepage policy, unattended dnf updates, GNOME Software update downloads off, Syncthing autostart | passphrase-protected machine key registered on GitHub for signing; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
-| headless | a managed Fedora host without `gnome-shell` on `PATH` | the Fedora base CLI set (plus `nodejs-npm` and `uv` on `work`), the Rex server, plus the Amp CLI unless `work` | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, topgrade, mise with claude-code, unattended dnf updates | passphrase-less machine key registered on GitHub for signing (except on a `work` machine), no password manager; 90-minute sudo credential timeout; personal Rex server socket; Amp runner, except on a `work` machine |
+| desktop | a managed Fedora host with `gnome-shell` on `PATH` | the Fedora base CLI set (plus `nodejs-npm` and `uv` on `work`), then Ghostty, GNOME extension support, KeePassXC, Syncthing, `wl-clipboard`, OpenCode Desktop, ChatGPT Desktop (Codex), plus the Amp CLI and Amp Desktop unless `work`; Flathub Signal, Table Habit, Telegram and Zotero, plus Spotify on x86_64 | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, Ghostty and its themes, topgrade, mise with claude-code and the CodeCrafters CLI, GNOME Shell extensions, the Firefox homepage policy, unattended dnf updates, GNOME Software update downloads off, Syncthing autostart | passphrase-protected machine key registered on GitHub for signing; 90-minute sudo credential timeout; Amp runner, except on a `work` machine |
+| headless | a managed Fedora host without `gnome-shell` on `PATH` | the Fedora base CLI set (plus `nodejs-npm` and `uv` on `work`), the Rex server, plus the Amp CLI unless `work` | shell, Vim, tmux, Git with the LFS filter, agent instructions, the managed SSH configuration, topgrade, mise with claude-code and the CodeCrafters CLI, unattended dnf updates | passphrase-less machine key registered on GitHub for signing (except on a `work` machine), no password manager; 90-minute sudo credential timeout; personal Rex server socket; Amp runner, except on a `work` machine |
 | portable | a non-Fedora host, a container, an Amp orb, or a hostname outside `managedHosts` | nothing | `~/.vimrc` with its plug snapshot, `~/.bin/git-cleanup`, the agent instructions | none: no keys, no allowlist, no runner, no sudo, no packages |
 
 `work` changes the identity, packages, and Amp: the machine keeps its
@@ -155,10 +155,13 @@ Desktop RPM for their architecture, verified against OpenCode's published
 SHA-256 checksum, and bootstrap OpenAI's official ChatGPT Desktop RPM (which
 includes Codex and registers OpenAI's signed dnf repository for subsequent
 updates). Claude Code comes from `mise` so `topgrade` updates it alongside the
-pinned runtimes and tools. Chezmoi downloads the two
-configured Ghostty themes from a pinned upstream revision, because Terra's
-Ghostty package omits bundled themes. Fedora desktops skip Spotify on ARM,
-where its Flathub package is x86_64-only.
+pinned runtimes and tools. The CodeCrafters CLI, which no package repository
+carries, comes from `mise`'s GitHub release backend; with `cmake` and
+`gcc-c++` from Fedora, a cloned CodeCrafters C project builds and submits as
+is (its `project()` names no language, so CMake also wants a C++ compiler).
+Chezmoi downloads the two configured Ghostty themes from a pinned upstream
+revision, because Terra's Ghostty package omits bundled themes. Fedora
+desktops skip Spotify on ARM, where its Flathub package is x86_64-only.
 
 ### RTL8761BU Bluetooth firmware candidate
 
