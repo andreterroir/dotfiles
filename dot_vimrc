@@ -204,9 +204,9 @@ let &backupskip = &backupskip . ',' . expand('~/.ssh') . '/*,/tmp/*'
 " -- keymap --
 " ------------
 
-" venter sizes its pads from a variable, so keep the buffer at 80 columns
+" reserve 80 text columns and five for line numbers below 10000
 function! s:CentreWidth() abort
-  let g:venter_width = max([1, (&columns - 80 - 2) / 2])
+  let g:venter_width = max([1, (&columns - 85 - 2) / 2])
 endfunction
 call s:CentreWidth()
 

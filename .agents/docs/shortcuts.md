@@ -49,7 +49,7 @@ operator-pending). It also maps `<leader>` itself to the which-key popup.
 | `<leader>hD` | n | diff against HEAD (`:Gdiffsplit HEAD`) |
 | `ih` | o, v | hunk text object |
 | `<leader>q` | n, v, o | quit all windows and Vim, with confirmation |
-| `<leader>tc` | n, v, o | toggle centering (venter, 80 columns, in the current tab) |
+| `<leader>tc` | n, v, o | toggle centering (venter, 80 text columns plus line numbers, in the current tab) |
 | `<leader>th` | n, v, o | toggle search highlighting |
 | `<leader>tl` | n, v, o | toggle list chars |
 | `<leader>ts` | n, v, o | toggle spellchecking |

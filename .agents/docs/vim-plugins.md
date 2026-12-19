@@ -68,8 +68,8 @@ Also require `:messages` to be free of `vim: plugin setup failed` and of
 Ex mode does not exercise windows. Run a real session in a terminal and check
 that the buffer renders in the terminal theme's colours, startify draws its
 commands, recent files and footer, gitgutter draws signs and `]c`/`[c` move
-between hunks, `-` opens dirvish, `<leader>tc` centers at 80 columns and holds
-that width when the terminal is resized,
+between hunks, `-` opens dirvish, `<leader>tc` centers with room for 80 text
+columns and line numbers through 9999 and holds that width on terminal resize,
 `<leader>` opens which-key, and `:Load`/`:Last` restore a session.
 
 Then read what changed. For each moved plugin, `git log <old>..<new>` in its
@@ -84,7 +84,7 @@ APIs, so breakage shows up here rather than in startup:
 | lexima.vim | default pair rules |
 | vim-gitgutter | map keys off, then `]c`, `[c`, stage, undo, preview, blame and the `ih` text object |
 | vim-dirvish | `-` to open the parent directory |
-| vim-venter | `g:venter_width`, sized so the buffer keeps its 80 columns, `<leader>tc` |
+| vim-venter | `g:venter_width`, sized for 80 text columns plus line numbers, `<leader>tc` |
 | fzf | `$FZF_DEFAULT_COMMAND` to source `:Files` |
 | fzf.vim | `:Files`, `:Rg`, `:Maps`, `:History`, `:Helptags` |
 | vim-fugitive | `:Git add`, `:Git restore`, `:Git blame`, `:Gdiffsplit` |
