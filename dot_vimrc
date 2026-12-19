@@ -248,7 +248,7 @@ if has('clipboard_provider')
     set clipmethod+=osc52
   endif
 endif
-let s:clipboard = has('clipboard') || &clipmethod =~# '\<osc52\>'
+let s:clipboard = has('clipboard') || (exists('+clipmethod') && &clipmethod =~# '\<osc52\>')
 if s:clipboard
   call s:Map('n', '<leader>y', '"+y')
   call s:Map('v', '<leader>y', '"+y')
