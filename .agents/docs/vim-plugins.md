@@ -84,7 +84,7 @@ APIs, so breakage shows up here rather than in startup:
 | lexima.vim | default pair rules, `lexima#add_rule` and `lexima#insmode#leave` to step over existing closers and quotes |
 | vim-gitgutter | map keys off, then `]c`, `[c`, stage, undo, preview, blame and the `ih` text object |
 | vim-dirvish | `-` to open the parent directory |
-| vim-venter | `g:venter_width`, sized for 80 text columns plus line numbers, `<leader>tc` |
+| vim-venter | `g:venter_width`, sized for 80 text columns plus line numbers, `<leader>tc`; `:Venter`, `:VenterClose` and `t:venter_tabid` for `<C-w>c` and `<C-w>o` |
 | fzf | `$FZF_DEFAULT_COMMAND` to source `:Files` |
 | fzf.vim | `:Files`, `:Rg`, `:Maps`, `:History`, `:Helptags` |
 | vim-fugitive | `:Git add`, `:Git restore`, `:Git blame`, `:Gdiffsplit` |

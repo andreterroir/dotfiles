@@ -23,6 +23,7 @@ operator-pending). It also maps `<leader>` itself to the which-key popup.
 | Key | Mode | Action |
 | --- | --- | --- |
 | `<C-w>c` | n | close the window, ending centering first |
+| `<C-w>o`, `<C-w><C-o>` | n | close every other window, such as a hunk preview, keeping centering |
 | `<C-w>go` | n | close every other tab (`:tabonly`) |
 | `]c` | n | next git hunk; inside a diff buffer, the built-in change jump |
 | `]q` | n | next quickfix entry |

@@ -238,6 +238,20 @@ function! s:CentreClose() abort
   close
 endfunction
 
+" venter fails when both its pads close at once, so centre again afterwards
+function! s:CentreOnly() abort
+  let centred = exists('t:venter_tabid')
+  if centred
+    silent! VenterClose
+    " venter clears the id only if it was still centring this tab
+    let centred = !exists('t:venter_tabid')
+  endif
+  only
+  if centred
+    Venter
+  endif
+endfunction
+
 " toggles
 call s:Map('', '<leader>th', '<cmd>set hlsearch!<CR>')
 call s:Map('', '<leader>ts', '<cmd>set spell!<CR>')
@@ -253,6 +267,8 @@ call s:Map('', '<leader>;', ':')
 call s:Map('', '<leader>-', '<cmd>split<CR>')
 call s:Map('', '<leader><Bslash>', '<cmd>vsplit<CR>')
 call s:Map('n', '<C-w>c', '<cmd>call <SID>CentreClose()<CR>')
+call s:Map('n', '<C-w>o', '<cmd>call <SID>CentreOnly()<CR>')
+call s:Map('n', '<C-w><C-o>', '<cmd>call <SID>CentreOnly()<CR>')
 
 " OSC 52 serves "+ where no display clipboard is reachable, such as over SSH;
 " tmux answers the support query itself, so skip detection
