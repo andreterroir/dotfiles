@@ -112,6 +112,11 @@ pickers open, split, or tab (`:help fzf-vim`), vim-rsi's insert and
 command-line maps are unchanged (`:help rsi`), and `:help matchup`,
 `:help surround`, `:help tmux-navigator`, `:help fugitive` cover the rest.
 
+Typing `)`, `]`, `}`, `"`, `'` or a backtick in front of the same character
+steps over it, whether lexima.vim inserted it or it was already in the text.
+Lexima's exceptions still insert the quote: after a backslash, and in some file
+types, such as `'` in Rust.
+
 Markdown buffers swap the wrapped-line motions, buffer-locally, in normal and
 visual mode: `j` and `k` move by screen line (`gj`, `gk`), and `gj` and `gk`
 move by buffer line (`j`, `k`).

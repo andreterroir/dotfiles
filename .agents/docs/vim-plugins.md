@@ -81,7 +81,7 @@ APIs, so breakage shows up here rather than in startup:
 | --- | --- |
 | vim-startify | header, lists, commands, footer with the plugin count |
 | vim-which-key | `g:which_key_map`, `:WhichKey` and `:WhichKeyVisual` |
-| lexima.vim | default pair rules |
+| lexima.vim | default pair rules, `lexima#add_rule` and `lexima#insmode#leave` to step over existing closers and quotes |
 | vim-gitgutter | map keys off, then `]c`, `[c`, stage, undo, preview, blame and the `ih` text object |
 | vim-dirvish | `-` to open the parent directory |
 | vim-venter | `g:venter_width`, sized for 80 text columns plus line numbers, `<leader>tc` |

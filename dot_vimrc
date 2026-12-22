@@ -52,6 +52,11 @@ let $FZF_DEFAULT_COMMAND = 'git -c core.quotePath=false ls-files'
 let g:fzf_layout = {'down': '~40%'}
 let g:fzf_vim = {'preview_window': [], 'options': '--layout=reverse'}
 
+" lexima steps only over closers it inserted; fall back to moving past any other
+function! StepOver(len) abort
+  return lexima#insmode#leave(a:len, "\<C-g>U\<Right>")
+endfunction
+
 " vim-plug hides uninstalled plugins, so configure them only once installed
 let s:missing = filter(copy(g:plugs), '!isdirectory(v:val.dir)')
 
@@ -71,6 +76,16 @@ if empty(s:missing)
           \ {'l': ['Last session', 'Last']},
           \ ]
     let g:startify_custom_footer = ['', 'vim loaded ' . len(g:plugs) . ' plugins']
+    for s:closer in [')', ']', '}']
+      call lexima#add_rule({'char': s:closer, 'at': '\%#' . s:closer, 'input': '<C-r>=StepOver(1)<CR>'})
+    endfor
+    for s:quote in ['"', "'", '`']
+      " the longer patterns outrank lexima's rules for triple quotes
+      for [s:at, s:len] in [['\%#' . s:quote, 1], [repeat(s:quote, 2) . '\%#' . s:quote, 1],
+            \ ['\\\@<!\%#' . repeat(s:quote, 3), 3]]
+        call lexima#add_rule({'char': s:quote, 'at': s:at, 'input': '<C-r>=StepOver(' . s:len . ')<CR>'})
+      endfor
+    endfor
   catch
     echohl ErrorMsg
     echomsg 'vim: plugin setup failed: ' . v:exception
